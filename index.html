@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(#ff9a9e, #fad0c4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    canvas {
+        background: transparent;
+    }
+
+    #mensaje {
+        margin-top: 20px;
+        font-size: 24px;
+        opacity: 0;
+        transition: 2s;
+    }
+
+    #botonFinal {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: #ff4d6d;
+        font-size: 18px;
+        cursor: pointer;
+        opacity: 0;
+        transition: 2s;
+    }
+
+    #respuesta {
+        margin-top: 15px;
+        font-size: 22px;
+        opacity: 0;
+        transition: 2s;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="treeCanvas" width="400" height="500"></canvas>
+
+<div id="mensaje">
+    Nuestro amor crece cada día más 🌳❤️ <br>
+    Gracias por existir, mi amor.
+</div>
+
+<button id="botonFinal" onclick="mostrarRespuesta()">
+    ¿Quieres seguir creciendo conmigo? 💖
+</button>
+
+<div id="respuesta">
+    Sabía que dirías que sí 😌❤️
+</div>
+
+<!-- Música (puedes cambiar el link si quieres otra canción) -->
+<audio id="musica" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const canvas = document.getElementById("treeCanvas");
+const ctx = canvas.getContext("2d");
+
+let height = 0;
+let maxHeight = 150;
+
+function drawTree() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Tronco
+    ctx.fillStyle = "#8B4513";
+    ctx.fillRect(190, 300 - height, 20, height);
+
+    // Nombre en el tronco (CAMBIA AQUÍ SU NOMBRE)
+    ctx.fillStyle = "white";
+    ctx.font = "18px Arial";
+    ctx.fillText("Para Sofía ❤️", 135, 320);
+
+    // Copa
+    ctx.beginPath();
+    ctx.fillStyle = "#2E8B57";
+    ctx.arc(200, 300 - height, 60, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (height >= maxHeight) {
+        drawHearts();
+        document.getElementById("mensaje").style.opacity = "1";
+        document.getElementById("botonFinal").style.opacity = "1";
+    }
+
+    if (height < maxHeight) {
+        height += 1;
+        requestAnimationFrame(drawTree);
+    }
+}
+
+function drawHeart(x, y, size) {
+    ctx.fillStyle = "red";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x - size, y - size, x - size*2, y + size, x, y + size*2);
+    ctx.bezierCurveTo(x + size*2, y + size, x + size, y - size, x, y);
+    ctx.fill();
+}
+
+function drawHearts() {
+    drawHeart(170, 200, 8);
+    drawHeart(230, 220, 8);
+    drawHeart(200, 180, 10);
+}
+
+function mostrarRespuesta() {
+    document.getElementById("respuesta").style.opacity = "1";
+}
+
+drawTree();
+</script>
+
+</body>
+</html>
