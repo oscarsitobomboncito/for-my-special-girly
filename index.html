@@ -1,134 +1,141 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Para Ti ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine? ❤️</title>
+
 <style>
-    body {
-        margin: 0;
-        background: linear-gradient(#ff9a9e, #fad0c4);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        overflow: hidden;
-        font-family: Arial, sans-serif;
-        color: white;
-        text-align: center;
-    }
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
 
-    canvas {
-        background: transparent;
-    }
+.container {
+    position: relative;
+    width: 100%;
+}
 
-    #mensaje {
-        margin-top: 20px;
-        font-size: 24px;
-        opacity: 0;
-        transition: 2s;
-    }
+h1 {
+    font-size: 28px;
+    color: white;
+    padding: 0 20px;
+}
 
-    #botonFinal {
-        margin-top: 20px;
-        padding: 12px 25px;
-        border: none;
-        border-radius: 25px;
-        background: white;
-        color: #ff4d6d;
-        font-size: 18px;
-        cursor: pointer;
-        opacity: 0;
-        transition: 2s;
-    }
+img {
+    width: 220px;
+    margin: 20px 0;
+}
 
-    #respuesta {
-        margin-top: 15px;
-        font-size: 22px;
-        opacity: 0;
-        transition: 2s;
-    }
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4d6d;
+    z-index: 2;
+}
+
+#noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
 </style>
 </head>
 <body>
 
-<canvas id="treeCanvas" width="400" height="500"></canvas>
+<div class="container">
+    <h1 id="question">Will you be my Valentine? ❤️</h1>
 
-<div id="mensaje">
-    Nuestro amor crece cada día más 🌳❤️ <br>
-    Gracias por existir, mi amor.
+    <!-- Beggy eyes puppy -->
+    <img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+    <br>
+
+    <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+    <button id="noBtn">NO 😢</button>
 </div>
-
-<button id="botonFinal" onclick="mostrarRespuesta()">
-    ¿Quieres seguir creciendo conmigo? 💖
-</button>
-
-<div id="respuesta">
-    Sabía que dirías que sí 😌❤️
-</div>
-
-<!-- Música (puedes cambiar el link si quieres otra canción) -->
-<audio id="musica" autoplay loop>
-    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
-</audio>
 
 <script>
-const canvas = document.getElementById("treeCanvas");
-const ctx = canvas.getContext("2d");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
 
-let height = 0;
-let maxHeight = 150;
+let yesSize = 1;
+let noScale = 1;
 
-function drawTree() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+function moveNoButton() {
+    const maxX = window.innerWidth - 100;
+    const maxY = window.innerHeight - 60;
 
-    // Tronco
-    ctx.fillStyle = "#8B4513";
-    ctx.fillRect(190, 300 - height, 20, height);
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
 
-    // Nombre en el tronco (CAMBIA AQUÍ SU NOMBRE)
-    ctx.fillStyle = "white";
-    ctx.font = "18px Arial";
-    ctx.fillText("Para Sofía ❤️", 135, 320);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
 
-    // Copa
-    ctx.beginPath();
-    ctx.fillStyle = "#2E8B57";
-    ctx.arc(200, 300 - height, 60, 0, Math.PI * 2);
-    ctx.fill();
+    // YES grows
+    yesSize += 0.15;
+    yesBtn.style.transform = `scale(${yesSize})`;
 
-    if (height >= maxHeight) {
-        drawHearts();
-        document.getElementById("mensaje").style.opacity = "1";
-        document.getElementById("botonFinal").style.opacity = "1";
-    }
-
-    if (height < maxHeight) {
-        height += 1;
-        requestAnimationFrame(drawTree);
+    // NO shrinks slightly
+    noScale -= 0.05;
+    if (noScale > 0.4) {
+        noBtn.style.transform = `scale(${noScale})`;
     }
 }
 
-function drawHeart(x, y, size) {
-    ctx.fillStyle = "red";
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.bezierCurveTo(x - size, y - size, x - size*2, y + size, x, y + size*2);
-    ctx.bezierCurveTo(x + size*2, y + size, x + size, y - size, x, y);
-    ctx.fill();
+// Desktop hover
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Mobile touch
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
+
+function sayYes() {
+    document.getElementById("question").innerText = "I knew you would say YES 😌❤️";
+
+    // Celebration GIF
+    document.getElementById("gif").src =
+        "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+
+    noBtn.style.display = "none";
+
+    startConfetti();
 }
 
-function drawHearts() {
-    drawHeart(170, 200, 8);
-    drawHeart(230, 220, 8);
-    drawHeart(200, 180, 10);
+function startConfetti() {
+    for (let i = 0; i < 120; i++) {
+        const conf = document.createElement("div");
+        conf.style.position = "absolute";
+        conf.style.width = "8px";
+        conf.style.height = "8px";
+        conf.style.background = "white";
+        conf.style.top = Math.random() * window.innerHeight + "px";
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.opacity = Math.random();
+        conf.style.borderRadius = "50%";
+        document.body.appendChild(conf);
+    }
 }
-
-function mostrarRespuesta() {
-    document.getElementById("respuesta").style.opacity = "1";
-}
-
-drawTree();
 </script>
 
 </body>
